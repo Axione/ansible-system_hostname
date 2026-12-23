@@ -20,4 +20,6 @@
 
 - name: Manage service restart
   ansible.builtin.include_tasks: restart_services.yml
-  when: hostname_restart_services | length > 0
+  when:
+    - hostname_restart_services | length > 0
+    - _newname.changed

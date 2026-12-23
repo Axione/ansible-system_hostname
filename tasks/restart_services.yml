@@ -7,6 +7,5 @@
     name: "{{ item }}"
     state: restarted
   with_items: "{{ hostname_restart_services }}"
-  when:
-    - item in services
-    - _newname.changed
+  # service_facts names end with ".service"
+  when: item in ansible_facts.services or (item ~ '.service') in ansible_facts.services

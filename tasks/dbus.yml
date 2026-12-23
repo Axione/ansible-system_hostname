@@ -1,4 +1,10 @@
 ---
+- name: "Check if dbus is installed"
+  ansible.builtin.stat:
+    path: /usr/lib/systemd/system/dbus.socket
+    get_checksum: false
+  register: __hostname_dbus
+
 - name: Install requirements
   ansible.builtin.package:
     name: dbus
@@ -7,6 +13,7 @@
   retries: 3
   delay: 5
   until: __pkg_result is success
+  when: not __hostname_dbus.stat.exists
 
 - name: Ensure dbus is enabled and running
   ansible.builtin.systemd:
