@@ -1,5 +1,6 @@
 ---
-### In some cases package dbus is missing and not started
+### Install and start dbus, required by hostnamectl
+# Only useful on minimal Debian/Ubuntu (debootstrap minbase, containers): on RedHat family, systemd already requires dbus
 hostname_ensure_dbus: false
 
 ### Use to set name on system

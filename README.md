@@ -31,6 +31,23 @@ none
 | OracleLinux | 8, 9, 10 |
 | RedHat | 8, 9, 10 |
 
+## Benchmark
+
+Mean time spent in the role during its CI tests, in a container. The second run has nothing to change.
+
+| Distribution | First run | Second run | Tests |
+|--------------|----------:|-----------:|------:|
+| debian11 | 5.2 s | 6.3 s | 1 |
+| debian12 | 13.0 s | 12.3 s | 1 |
+| debian13 | 14.3 s | 12.1 s | 1 |
+| oraclelinux10 | 4.3 s | 5.7 s | 1 |
+| oraclelinux8 | 13.4 s | 8.6 s | 1 |
+| oraclelinux9 | 11.0 s | 11.8 s | 1 |
+| redhat8 | 13.0 s | 13.3 s | 1 |
+| redhat9 | 10.4 s | 8.3 s | 1 |
+| rocky8 | 12.6 s | 9.0 s | 1 |
+| **Mean** | **10.8 s** | **9.7 s** | 9 |
+
 ## Role variables
 
 See [variables](/defaults/main.yml) for the full list with raw defaults.
